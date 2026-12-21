@@ -329,6 +329,43 @@
     @media (min-width: 769px) {
       .cookie-banner { left: 20px; right: auto; bottom: 20px; max-width: 400px; }
     }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes imgReveal {
+      from { opacity: 0; transform: scale(1.05); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-badges .pill { opacity: 0; animation: riseIn .5s ease forwards; cursor: default; transition: transform .2s ease, box-shadow .2s ease; }
+    .hero-badges .pill:nth-child(1) { animation-delay: .05s; }
+    .hero-badges .pill:nth-child(2) { animation-delay: .13s; }
+    .hero-badges .pill:nth-child(3) { animation-delay: .21s; }
+    .hero-badges .pill:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31,36,45,0.12); }
+
+    .hero h1 { opacity: 0; animation: riseIn .65s cubic-bezier(.22,.68,.34,1) .28s forwards; }
+    .hero p.lead { opacity: 0; animation: riseIn .65s cubic-bezier(.22,.68,.34,1) .4s forwards; }
+    .hero-cta { opacity: 0; animation: riseIn .65s cubic-bezier(.22,.68,.34,1) .52s forwards; }
+    .hero-meta { opacity: 0; animation: riseIn .65s cubic-bezier(.22,.68,.34,1) .64s forwards; }
+    .hero-meta > div { transition: transform .2s ease; cursor: default; }
+    .hero-meta > div:hover { transform: translateX(3px); }
+
+    .hero-img { opacity: 0; animation: imgReveal 1s cubic-bezier(.22,.68,.34,1) .15s forwards; transition: transform .35s ease, box-shadow .35s ease; }
+    .hero-img:hover { transform: scale(1.015); box-shadow: 0 14px 34px rgba(31,36,45,0.16); }
+    .hero-floating-card { opacity: 0; animation: riseIn .6s ease .8s forwards, floatCard 4.5s ease-in-out 1.6s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-badges .pill, .hero h1, .hero p.lead, .hero-cta, .hero-meta,
+      .hero-img, .hero-floating-card {
+        animation: none; opacity: 1; transform: none;
+      }
+    }
   </style>
 </head>
 <body id="top">
