@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#FAF6F0">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
   <title>Кафе «Любимое» — Шашлыки на углях | Российский просп., 6А, СПб</title>
   <meta name="description" content="Кафе «Любимое» на Российском проспекте, 6А в Санкт-Петербурге: шашлыки на углях, хаш, буглама, долма, хачапури и домашний компот. Рейтинг 4,3 ★. Тел: +7 952 288 6394">
 
@@ -68,9 +70,12 @@
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-mark {
       width: 38px; height: 38px; border-radius: 50%;
-      background: conic-gradient(var(--teal), var(--accent), var(--gold), var(--green), var(--teal));
-      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px; flex-shrink: 0;
+      background: #fff; border: 1px solid var(--border);
+      overflow: hidden; flex-shrink: 0;
+      transition: transform .3s ease, box-shadow .3s ease;
     }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.07); box-shadow: 0 4px 14px rgba(31,36,45,0.18); }
     @media (min-width: 769px) { .brand-mark { width: 44px; height: 44px; font-size: 13px; } }
 
     .brand-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
@@ -366,6 +371,22 @@
         animation: none; opacity: 1; transform: none;
       }
     }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .menu-card { animation: riseIn .45s ease both; }
+
+    .status-dot { animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(61,163,61,0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(61,163,61,0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .menu-card, .status-dot { animation: none; }
+    }
   </style>
 </head>
 <body id="top">
@@ -375,7 +396,7 @@
 <header>
   <div class="header-inner">
     <a href="#top" class="brand">
-      <div class="brand-mark">AZ</div>
+      <div class="brand-mark"><img src="img/logo.png" alt="Логотип кафе «Любимое»"></div>
       <div>
         <div class="brand-title">Любимое</div>
         <div class="brand-sub">кафе<span class="brand-sub-cuisine"> • Азербайджанская кухня</span></div>
@@ -433,28 +454,28 @@
 </div>
 
 <section id="features">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="section-kicker">Почему нас любят</div>
     <h2 class="section-title">Тепло и сытный стол</h2>
   </div>
 
   <div class="features">
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon">🔥</div>
       <h3>Настоящий мангал</h3>
       <p>Баранина, люля-кебаб, крылья, табака и дорадо на углях.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon">🍲</div>
       <h3>Домашние рецепты</h3>
       <p>Буглама, хаш, бозбаш, долма и хачапури.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon">🍃</div>
       <h3>Уютный зал и веранда</h3>
       <p>Кирпичные стены, мягкий свет и летняя площадка.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon">🍹</div>
       <h3>Домашний компот</h3>
       <p>Компот по-азербайджански, Натахтари, Рычал-су и соусы.</p>
@@ -463,7 +484,7 @@
 </section>
 
 <section id="menu">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="section-kicker">Меню</div>
     <h2 class="section-title">Вкусное из нашего меню</h2>
     <p class="section-desc">Листайте категории в сторону и выбирайте блюдо.</p>
@@ -480,26 +501,26 @@
 </section>
 
 <section id="gallery">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="section-kicker">Атмосфера</div>
     <h2 class="section-title">Загляните к нам</h2>
     <p class="section-desc">Нажмите на фото, чтобы увеличить.</p>
   </div>
 
   <div class="gallery-grid">
-    <div class="gallery-item tall js-lightbox" data-caption="Уютный зал кафе «Любимое»">
+    <div class="gallery-item reveal tall js-lightbox" data-caption="Уютный зал кафе «Любимое»">
       <img src="img/zal.png" alt="Зал">
       <div class="gallery-caption">Уютный зал</div>
     </div>
-    <div class="gallery-item js-lightbox" data-caption="Хачапури с тянущимся сыром">
+    <div class="gallery-item reveal js-lightbox" data-caption="Хачапури с тянущимся сыром">
       <img src="img/hachapuri.png" alt="Хачапури">
       <div class="gallery-caption">Хачапури</div>
     </div>
-    <div class="gallery-item js-lightbox" data-caption="Шашлык на углях с зеленью и лавашом">
+    <div class="gallery-item reveal js-lightbox" data-caption="Шашлык на углях с зеленью и лавашом">
       <img src="img/lyulya.png" alt="Шашлык">
       <div class="gallery-caption">Шашлык</div>
     </div>
-    <div class="gallery-item wide js-lightbox" data-caption="Наше кафе вечером">
+    <div class="gallery-item reveal wide js-lightbox" data-caption="Наше кафе вечером">
       <img src="img/fasad.png" alt="Фасад кафе">
       <div class="gallery-caption">Наше кафе</div>
     </div>
@@ -508,7 +529,7 @@
 
 <section id="contacts">
   <div class="contact-wrap">
-    <div class="contact-card">
+    <div class="contact-card reveal">
       <div class="section-kicker">Контакты</div>
       <h2 class="section-title" style="font-size:24px;">Как нас найти</h2>
 
@@ -549,7 +570,7 @@
       </div>
     </div>
 
-    <div class="map-card">
+    <div class="map-card reveal">
       <iframe title="Карта: Российский проспект, 6А, Санкт-Петербург" loading="lazy" allowfullscreen
         src="https://yandex.ru/map-widget/v1/?text=%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%206%D0%90%2C%20%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3&z=16">
       </iframe>
@@ -561,7 +582,7 @@
 </section>
 
 <footer>
-  <div class="footer-inner">
+  <div class="footer-inner reveal">
     <div>
       <div class="brand-title">Кафе «Любимое»</div>
       <div style="font-size:12px; margin-top:3px;">Российский просп., 6А, Санкт-Петербург</div>
@@ -725,8 +746,8 @@
       return;
     }
 
-    gridEl.innerHTML = filtered.map(item => `
-      <div class="menu-card">
+    gridEl.innerHTML = filtered.map((item, i) => `
+      <div class="menu-card" style="animation-delay:${Math.min(i * 40, 400)}ms">
         <div>
           <div class="menu-card-top">
             <div class="menu-name">${item.name}</div>
@@ -769,6 +790,22 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
   });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    el.style.transitionDelay = (sibs.indexOf(el) * 0.08) + 's';
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
 
   renderTabs();
   renderMenu();
