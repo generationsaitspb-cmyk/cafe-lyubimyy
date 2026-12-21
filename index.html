@@ -310,6 +310,25 @@
       background: rgba(255,255,255,0.2); color: #fff; border: none;
       width: 44px; height: 44px; border-radius: 50%; font-size: 20px; display: grid; place-items: center;
     }
+
+    .cookie-banner {
+      position: fixed; left: 12px; right: 12px; z-index: 400;
+      bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px) + 8px);
+      background: var(--dark); color: #E7ECF3;
+      border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      padding: 14px; display: none; flex-direction: column; gap: 12px;
+      font-size: 13px; line-height: 1.45;
+    }
+    .cookie-banner.show { display: flex; }
+    .cookie-banner strong { color: #fff; font-size: 14px; }
+    .cookie-banner p { margin-top: 4px; }
+    .cookie-actions { display: flex; gap: 10px; }
+    .cookie-actions .btn { flex: 1; padding: 10px 12px; font-size: 13.5px; min-height: 42px; }
+    .btn-cookie-decline { background: transparent; color: #E7ECF3; border-color: rgba(255,255,255,0.35); }
+    .btn-cookie-decline:hover { background: rgba(255,255,255,0.1); }
+    @media (min-width: 769px) {
+      .cookie-banner { left: 20px; right: auto; bottom: 20px; max-width: 400px; }
+    }
   </style>
 </head>
 <body id="top">
@@ -536,8 +555,32 @@
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
 
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Согласие на обработку cookie">
+  <div>
+    <strong>🍪 Файлы cookie</strong>
+    <p>Сайт использует cookie-файлы и данные о посещениях для корректной работы и аналитики. Вы можете принять или отклонить необязательные файлы cookie.</p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-primary" id="cookieAccept">Принять</button>
+    <button type="button" class="btn btn-cookie-decline" id="cookieDecline">Отклонить</button>
+  </div>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Cookie-согласие: Яндекс Метрику подключать только при getCookieConsent() === 'accepted'.
+  const cookieBanner = document.getElementById('cookieBanner');
+  function getCookieConsent() {
+    try { return localStorage.getItem('cookieConsent'); } catch (e) { return null; }
+  }
+  function saveCookieConsent(value) {
+    try { localStorage.setItem('cookieConsent', value); } catch (e) {}
+    cookieBanner.classList.remove('show');
+  }
+  if (!getCookieConsent()) cookieBanner.classList.add('show');
+  document.getElementById('cookieAccept').addEventListener('click', () => saveCookieConsent('accepted'));
+  document.getElementById('cookieDecline').addEventListener('click', () => saveCookieConsent('declined'));
 
   const menuData = [
     { cat: 'soups', name: 'Суп куриный', price: 400, meta: 'Домашний бульон' },
