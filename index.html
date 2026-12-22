@@ -220,12 +220,10 @@
     }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .gallery-item.full { grid-column: 1 / -1; }
     @media (min-width: 768px) {
       .gallery-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 12px; }
       .gallery-item.wide { grid-column: span 2; }
       .gallery-item.tall { grid-row: span 2; }
-      .gallery-item.full { grid-row: span 2; }
     }
     .gallery-item {
       position: relative; border-radius: 12px; overflow: hidden; height: 125px; cursor: zoom-in;
@@ -510,9 +508,21 @@
   </div>
 
   <div class="gallery-grid">
-    <div class="gallery-item reveal full js-lightbox" data-caption="Шашлык на углях с зеленью и лавашом">
+    <div class="gallery-item reveal js-lightbox" data-caption="Шашлык на углях с зеленью и лавашом">
       <img src="img/lyulya.png" alt="Шашлык">
       <div class="gallery-caption">Шашлык</div>
+    </div>
+    <div class="gallery-item reveal js-lightbox" data-caption="Бар и витрина напитков">
+      <img src="img/bar.png" alt="Бар">
+      <div class="gallery-caption">Бар</div>
+    </div>
+    <div class="gallery-item reveal js-lightbox" data-caption="Банкетный зал кафе «Любимое»">
+      <img src="img/banket.png" alt="Банкетный зал">
+      <div class="gallery-caption">Банкетный зал</div>
+    </div>
+    <div class="gallery-item reveal js-lightbox" data-caption="Наше кафе вечером">
+      <img src="img/fasad2.png" alt="Фасад кафе вечером">
+      <div class="gallery-caption">Кафе вечером</div>
     </div>
   </div>
 </section>
