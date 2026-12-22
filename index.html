@@ -220,10 +220,12 @@
     }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gallery-item.full { grid-column: 1 / -1; }
     @media (min-width: 768px) {
       .gallery-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 210px; gap: 12px; }
       .gallery-item.wide { grid-column: span 2; }
       .gallery-item.tall { grid-row: span 2; }
+      .gallery-item.full { grid-row: span 2; }
     }
     .gallery-item {
       position: relative; border-radius: 12px; overflow: hidden; height: 125px; cursor: zoom-in;
@@ -508,21 +510,9 @@
   </div>
 
   <div class="gallery-grid">
-    <div class="gallery-item reveal tall js-lightbox" data-caption="Уютный зал кафе «Любимое»">
-      <img src="img/zal.png" alt="Зал">
-      <div class="gallery-caption">Уютный зал</div>
-    </div>
-    <div class="gallery-item reveal js-lightbox" data-caption="Хачапури с тянущимся сыром">
-      <img src="img/hachapuri.png" alt="Хачапури">
-      <div class="gallery-caption">Хачапури</div>
-    </div>
-    <div class="gallery-item reveal js-lightbox" data-caption="Шашлык на углях с зеленью и лавашом">
+    <div class="gallery-item reveal full js-lightbox" data-caption="Шашлык на углях с зеленью и лавашом">
       <img src="img/lyulya.png" alt="Шашлык">
       <div class="gallery-caption">Шашлык</div>
-    </div>
-    <div class="gallery-item reveal wide js-lightbox" data-caption="Наше кафе вечером">
-      <img src="img/fasad.png" alt="Фасад кафе">
-      <div class="gallery-caption">Наше кафе</div>
     </div>
   </div>
 </section>
@@ -655,7 +645,6 @@
     { cat: 'salads', name: 'Хрустящие баклажаны', price: 600, meta: 'Закуска', hit: true },
     { cat: 'salads', name: 'Соленья', price: 350, meta: 'Домашние' },
     { cat: 'salads', name: 'Брынза', price: 400, meta: 'С зеленью' },
-    { cat: 'salads', name: 'Мясной ассортимент', price: 600, meta: 'Нарезка', hit: true },
     { cat: 'hot', name: 'Плов', price: 500, meta: 'С мясом' },
     { cat: 'hot', name: 'Долма в виноградных листьях', price: 500, meta: 'Традиционная', hit: true },
     { cat: 'hot', name: 'Тушёнка домашняя (говядина)', price: 650, meta: 'С картофелем' },
@@ -675,7 +664,6 @@
     { cat: 'shashlik', name: 'Дорадо на мангале', price: 700, meta: '200/50 г' },
     { cat: 'sides', name: 'Картофель фри', price: 140, meta: '150 г' },
     { cat: 'sides', name: 'Картофель айдахо', price: 150, meta: '150 г' },
-    { cat: 'sides', name: 'Картофель', price: 150, meta: '150 г' },
     { cat: 'sides', name: 'Овощи на мангале', price: 350, meta: 'Сезонные' },
     { cat: 'sides', name: 'Картошка с курдюком', price: 250, meta: 'На мангале' },
     { cat: 'sides', name: 'Гренки чесночные с сыром', price: 350, meta: 'Хрустящие' },
